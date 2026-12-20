@@ -55,6 +55,7 @@ Add entries to `src/data/papers.bib`. Extra fields the site understands: `previe
 
 The Photos page shows your latest Instagram posts first, then the photos in `src/assets/img/photography/`.
 `scripts/fetch-instagram.mjs` pulls posts through the official Instagram API. It runs in the deploy workflow
-(daily, plus every push) when the `INSTAGRAM_TOKEN` repo secret is set; without it the page just shows local photos.
+(daily, plus every push) when the `INSTAGRAM_TOKEN` repository secret is set; without it the page just shows local photos.
+Pushes to other branches run a preview build (no deploy) that you can download from the Actions tab.
 
 To try it locally: `INSTAGRAM_TOKEN=... node scripts/fetch-instagram.mjs && npm run dev`.
