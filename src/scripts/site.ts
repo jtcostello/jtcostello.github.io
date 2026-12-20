@@ -62,14 +62,3 @@ if (document.querySelector('a.zoomable')) {
   });
   lightbox.init();
 }
-
-// Research page: show all papers or only first-author ones.
-document.querySelectorAll<HTMLButtonElement>('.filter button').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const list = document.querySelector<HTMLElement>('.pub-list');
-    if (!list) return;
-    list.dataset.show = btn.dataset.filter;
-    document.querySelectorAll('.filter button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    list.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
-  });
-});

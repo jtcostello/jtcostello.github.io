@@ -306,8 +306,3 @@ a.title:hover { color: var(--accent); text-decoration: none; }
 .pub.first::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 2.5px; border-radius: 2px; background: var(--accent); }
 .pub.first .title { font-weight: 620; }
 @media (max-width: 560px) { .pub.first { margin: -10px -12px; padding: 10px 12px; } }
-.filter { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; gap: 2px; }
-.filter button { font: inherit; font-size: 0.82rem; color: var(--muted); background: none; border: 0; padding: 4px 12px; border-radius: 999px; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
-.filter button[aria-pressed='true'] { background: var(--text); color: var(--bg); }
-.pub-list[data-show='first'] .pub:not(.first) { display: none; }
-.pub-list[data-show='first'] .year-group:not(:has(.pub.first)) { display: none; }
