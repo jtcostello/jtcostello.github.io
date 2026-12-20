@@ -26,3 +26,15 @@ jobs:
           name: site
           path: dist
           retention-days: 3
+      # TEMP: screenshot the Photos page into the log for review
+      - run: |
+          npm i --no-save playwright@1 && npx playwright install --with-deps chromium >/dev/null
+          (cd dist && python3 -m http.server 8080 >/dev/null 2>&1 &) ; sleep 2
+          node -e "
+          const { chromium } = require('playwright');
+          (async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+            await p.goto('http://localhost:8080/photography/', { waitUntil: 'networkidle' });
+            await p.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,80));}scrollTo(0,0);});
+            await p.addStyleTag({content:'.reveal{opacity:1!important;transform:none!important}'}); await p.waitForTimeout(1500);
+            await p.screenshot({ path: 'shot.jpg', fullPage: true, type: 'jpeg', quality: 60 }); await b.close(); })();"
+          echo "SHOT-BEGIN"; base64 -w 0 shot.jpg; echo; echo "SHOT-END"
