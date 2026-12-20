@@ -38,7 +38,7 @@ jobs:
           publish_branch: gh-pages
           force_orphan: true
 
-  # Instagram tokens last 60 days. This keeps it fresh by refreshing weekly and
+  # Instagram Login tokens (IG…) last 60 days; system user tokens (EAA…) don't and are skipped. This keeps it fresh by refreshing weekly and
   # saving the new token back to the repo secret. Needs a GH_SECRETS_PAT secret:
   # a fine-grained token for this repo with "Secrets: read and write".
   refresh-instagram-token:
@@ -49,7 +49,7 @@ jobs:
       PAT: ${{ secrets.GH_SECRETS_PAT }}
     steps:
       - name: Refresh token on Mondays
-        if: ${{ env.TOKEN != '' && env.PAT != '' }}
+        if: ${{ env.TOKEN != '' && env.PAT != '' && !startsWith(env.TOKEN, 'EAA') }}
         run: |
           [ "$(date +%u)" = "1" ] || { echo "Not Monday, skipping"; exit 0; }
           NEW=$(curl -sf "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=$TOKEN" | jq -r .access_token)

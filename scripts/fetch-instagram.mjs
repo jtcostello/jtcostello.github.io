@@ -28,27 +28,39 @@ const q = (base, path, params = '') =>
   }));
 
 // Two kinds of token work:
-//  - Instagram Login tokens (start with "IG") -> graph.instagram.com/me/media
-//  - Facebook Login / Page tokens (start with "EAA") -> find the linked Instagram account, then its media
+//  - Business-portfolio system user tokens ("EAA…", Unified login; don't expire):
+//    graph.facebook.com/me/assigned_instagram_accounts -> /{ig-id}/media
+//  - Instagram Login tokens ("IG…", 60 days): graph.instagram.com/me/media
+const USERNAME = process.env.INSTAGRAM_USERNAME ?? 'joeycoutside';
+const log = (label, r) =>
+  console.log(`[instagram] ${label}: HTTP ${r.status}${r.ok ? '' : ' ' + JSON.stringify(r.body).slice(0, 400)}`);
 console.log(`[instagram] Token type: ${token.slice(0, 3)}… (${token.length} chars)`);
 let result;
-if (!token.startsWith('EAA')) {
-  result = await q(API, '/me/media', `fields=${encodeURIComponent(fields)}&limit=${LIMIT}`);
-} else {
-  const FB = 'https://graph.facebook.com/v27.0';
-  let me = await q(FB, '/me', 'fields=instagram_business_account');
-  let igId = me.body?.instagram_business_account?.id;
+if (token.startsWith('EAA')) {
+  const FB = 'https://graph.facebook.com/v26.0';
+  let igId;
+  const assigned = await q(FB, '/me/assigned_instagram_accounts', 'fields=id,username');
+  log('assigned_instagram_accounts', assigned);
+  const accounts = assigned.body?.data ?? [];
+  igId = (accounts.find((a) => a.username === USERNAME) ?? accounts[0])?.id;
   if (!igId) {
+    // Older setups: Instagram account linked through a Facebook Page.
     const pages = await q(FB, '/me/accounts', 'fields=name,instagram_business_account');
+    log('me/accounts', pages);
     igId = pages.body?.data?.find((p) => p.instagram_business_account)?.instagram_business_account.id;
-    if (!igId) console.error('[instagram] No Instagram account linked to this token:', JSON.stringify(pages.body).slice(0, 300));
   }
-  result = igId
-    ? await q(FB, `/${igId}/media`, `fields=${encodeURIComponent(fields)}&limit=${LIMIT}`)
-    : { ok: false, status: 0, body: {} };
+  if (igId) {
+    console.log(`[instagram] Using Instagram account ${igId}`);
+    result = await q(FB, `/${igId}/media`, `fields=${encodeURIComponent(fields)}&limit=${LIMIT}`);
+    log('media', result);
+  } else {
+    result = { ok: false, status: 0, body: { error: 'No Instagram account found for this token' } };
+  }
+} else {
+  result = await q(API, '/me/media', `fields=${encodeURIComponent(fields)}&limit=${LIMIT}`);
+  log('media', result);
 }
 if (!result.ok) {
-  console.error(`[instagram] API error ${result.status}: ${JSON.stringify(result.body).slice(0, 400)}`);
   console.error('[instagram] Continuing without Instagram posts.');
   process.exit(0); // never break the site build over this
 }
