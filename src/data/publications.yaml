@@ -3,6 +3,15 @@
 # Fields: id, title, authors (list), etAl (true if the list is cut short),
 # venue, year, links {pdf, doi, html, code, blog}, preview (image in src/assets/img/publication_preview/),
 # highlight (short badge text, optional).
+- id: costello2026asr
+  title: Adapting pretrained ASR models for brain-to-text decoding
+  authors:
+  - Joseph T. Costello
+  - Prateek Pinchi
+  - Matthew S. Willsey
+  venue: Society for Neuroscience (abstract)
+  year: 2026
+  preview: costello2026asr.png
 - id: lee2026emg
   title: Longevity of continuous prosthetic finger control using implanted electromyographic signals without recalibration
   authors:
