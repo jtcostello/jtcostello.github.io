@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import Icon from './Icon.astro';
-import { projectYear } from '../lib/projects';
+import { formatDate } from '../lib/projects';
 
 interface Props { project: CollectionEntry<'projects'>; index?: number }
 const { project, index = 0 } = Astro.props;
@@ -18,8 +18,7 @@ const external = !!d.link;
     <h3>{d.title} <Icon name="arrow" size={16} /></h3>
     <p>{d.description}</p>
     <div class="meta">
-      {projectYear(d.date) && <span>{projectYear(d.date)}</span>}
-      {d.tags.map((t) => <span class="tag">{t}</span>)}
+      {d.date && <span>{formatDate(d.date)}</span>}
     </div>
   </div>
 </a>

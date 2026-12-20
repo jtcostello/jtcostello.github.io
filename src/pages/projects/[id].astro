@@ -24,7 +24,6 @@ const d = project.data;
     <p class="lede">{d.description}</p>
     <div class="meta">
       {d.date && <span>{formatDate(d.date)}</span>}
-      {d.tags.map((t) => <span class="tag">{t}</span>)}
     </div>
   </header>
   <article class="prose">
