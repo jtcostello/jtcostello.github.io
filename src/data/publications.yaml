@@ -135,6 +135,7 @@
   venue: NeurIPS Datasets & Benchmarks
   year: 2025
   links:
+    url: https://openreview.net/forum?id=TAdeh1dLzu
     pdf: https://openreview.net/pdf?id=TAdeh1dLzu
     html: https://chesteklab.github.io/LINK_dataset/
   preview: temmar2025link.png
@@ -180,6 +181,7 @@
   venue: NeurIPS
   year: 2024
   links:
+    url: https://proceedings.neurips.cc/paper_files/paper/2024/hash/f1cf02ce09757f57c3b93c0db83181e0-Abstract-Conference.html
     pdf: https://proceedings.neurips.cc/paper_files/paper/2024/file/f1cf02ce09757f57c3b93c0db83181e0-Paper-Conference.pdf
   preview: cubillos2024kf.png
 - id: costello2023rnn
@@ -196,6 +198,7 @@
   venue: NeurIPS
   year: 2023
   links:
+    url: https://proceedings.neurips.cc/paper_files/paper/2023/hash/17a234c91f746d9625a75cf8a8731ee2-Abstract-Conference.html
     pdf: https://www.biorxiv.org/content/biorxiv/early/2023/05/28/2023.05.28.542435.full.pdf
   highlight: Spotlight
   preview: costello2023.png
@@ -230,6 +233,8 @@
   - Cynthia A. Chestek
   venue: eLife
   year: 2023
+  links:
+    doi: https://doi.org/10.7554/eLife.82598
   preview: mender2023.jpg
 - id: costello2022low
   title: A low-power communication scheme for wireless, 1000 channel brain–machine interfaces
@@ -282,6 +287,7 @@
   venue: Nature Communications
   year: 2022
   links:
+    doi: https://doi.org/10.1038/s41467-022-34452-w
     pdf: https://chestekresearch.engin.umich.edu/wp-content/uploads/sites/189/2022/11/Willseyetal_Nature_2022.pdf
     blog: https://michiganmedicine.org/health-lab/simple-neural-networks-outperform-state-art-controlling-robotic-prosthetics
   preview: willsey2022.png
@@ -296,6 +302,8 @@
   - Parag G. Patil
   venue: 'Neuromodulation: Technology at the Neural Interface'
   year: 2022
+  links:
+    doi: https://doi.org/10.1016/j.neurom.2022.09.013
   preview: malaga2022.png
 - id: kluin2022motor
   title: Motor speech effects in subthalamic deep brain stimulation for Parkinson’s disease
@@ -307,6 +315,8 @@
   - Parag G. Patil
   venue: Journal of Neurosurgery
   year: 2022
+  links:
+    doi: https://doi.org/10.3171/2021.12.JNS211729
   preview: kluin2022preview.png
 - id: lim2022light
   title: A light-tolerant wireless neural recording IC for motor prediction with near-infrared-based power and data telemetry
@@ -324,6 +334,8 @@
   etAl: true
   venue: IEEE Journal of Solid-State Circuits
   year: 2022
+  links:
+    doi: https://doi.org/10.1109/JSSC.2022.3141688
   preview: lim2022.png
 - id: atzeni2022260
   title: A 260x274 572 nW Neural Recording Micromote Using Near-Infrared Power Transfer and an RF Data Uplink
@@ -341,6 +353,8 @@
   etAl: true
   venue: 2022 IEEE Symposium on VLSI Technology and Circuits (VLSI Technology and Circuits)
   year: 2022
+  links:
+    doi: https://doi.org/10.1109/VLSITechnologyandCir46769.2022.9830516
 - id: malaga2021atlas
   title: Atlas-independent, N-of-1 tissue activation modeling to map optimal regions of subthalamic deep brain stimulation for Parkinson disease
   authors:
@@ -350,6 +364,8 @@
   - Parag G. Patil
   venue: 'NeuroImage: Clinical'
   year: 2021
+  links:
+    doi: https://doi.org/10.1016/j.nicl.2020.102518
   preview: malaga2021.png
 - id: moon2021bridging
   title: Bridging the “last millimeter” gap of brain-machine interfaces via near-infrared wireless power transfer and data communications
@@ -367,6 +383,8 @@
   etAl: true
   venue: ACS Photonics
   year: 2021
+  links:
+    doi: https://doi.org/10.1021/acsphotonics.1c00160
   preview: moon2021.png
 - id: lim2021light
   title: A light tolerant neural recording IC for near-infrared-powered free floating motes

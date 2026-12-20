@@ -31,7 +31,7 @@ const publications = defineCollection({
     venue: z.string(),
     year: z.number(),
     links: z
-      .object({ pdf: z.string(), doi: z.string(), html: z.string(), code: z.string(), blog: z.string(), patent: z.string() })
+      .object({ url: z.string(), pdf: z.string(), doi: z.string(), html: z.string(), code: z.string(), blog: z.string(), patent: z.string() })
       .partial()
       .default({}),
     preview: z.string().optional(), // file in src/assets/img/publication_preview/
