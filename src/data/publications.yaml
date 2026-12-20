@@ -56,6 +56,28 @@
   links:
     doi: https://doi.org/10.1186/s12984-026-02091-7
   preview: mender2026.jpg
+- id: costello2024sparse
+  title: Sparse neural networks enable low-power, implantable neural interfaces
+  authors:
+  - Joseph T. Costello
+  - Hisham Temmar
+  - Luis H. Cubillos
+  - Matthew J. Mender
+  - Dylan M. Wallace
+  - Madison M. Kelberman
+  - Omer Benharush
+  - Jeremy Simons
+  - Matthew S. Willsey
+  - Nishant Ganesh Kumar
+  - Theodore A. Kung
+  - Parag G. Patil
+  - Cynthia A. Chestek
+  venue: In review
+  year: 2025
+  links:
+    pdf: https://www.biorxiv.org/content/10.1101/2024.12.17.628936v1.full.pdf
+    doi: https://doi.org/10.1101/2024.12.17.628936
+  preview: costello2024.png
 - id: temmar2025ann
   title: Investigating the benefits of artificial neural networks over linear approaches to BMI decoding
   authors:
@@ -112,28 +134,16 @@
   links:
     patent: https://patents.google.com/patent/US12377274B2/en
   preview: steinke2025patent.png
-- id: costello2024sparse
-  title: Sparse neural networks enable low-power, implantable neural interfaces
+- id: costello2024thesis
+  title: Toward high performance, power efficient brain-machine interfaces
   authors:
   - Joseph T. Costello
-  - Hisham Temmar
-  - Luis H. Cubillos
-  - Matthew J. Mender
-  - Dylan M. Wallace
-  - Madison M. Kelberman
-  - Omer Benharush
-  - Jeremy Simons
-  - Matthew S. Willsey
-  - Nishant Ganesh Kumar
-  - Theodore A. Kung
-  - Parag G. Patil
-  - Cynthia A. Chestek
-  venue: bioRxiv preprint
+  venue: PhD Dissertation, University of Michigan
   year: 2024
   links:
-    pdf: https://www.biorxiv.org/content/10.1101/2024.12.17.628936v1.full.pdf
-    doi: https://doi.org/10.1101/2024.12.17.628936
-  preview: costello2024.png
+    pdf: https://deepblue.lib.umich.edu/bitstream/2027.42/196073/1/costellj_1.pdf
+    doi: https://dx.doi.org/10.7302/25009
+  preview: costello2024thesis.png
 - id: cubillos2024kf
   title: Exploring the trade-off between deep-learning and explainable models for brain-machine interfaces
   authors:
@@ -158,16 +168,6 @@
   links:
     pdf: https://proceedings.neurips.cc/paper_files/paper/2024/file/f1cf02ce09757f57c3b93c0db83181e0-Paper-Conference.pdf
   preview: cubillos2024kf.png
-- id: costello2024thesis
-  title: Toward high performance, power efficient brain-machine interfaces
-  authors:
-  - Joseph T. Costello
-  venue: PhD Dissertation, University of Michigan
-  year: 2024
-  links:
-    pdf: https://deepblue.lib.umich.edu/bitstream/2027.42/196073/1/costellj_1.pdf
-    doi: https://dx.doi.org/10.7302/25009
-  preview: costello2024thesis.png
 - id: costello2023rnn
   title: Balancing memorization and generalization in RNNs for high performance brain-machine Interfaces
   authors:
