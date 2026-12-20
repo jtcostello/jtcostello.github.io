@@ -50,3 +50,11 @@ For interactive pieces, create a component in `src/components/` and import it at
 ## Publications
 
 Add entries to `src/data/papers.bib`. Extra fields the site understands: `preview={file.png}` (thumbnail in `src/assets/img/publication_preview/`), `pdf`, `html`, `code`, `blog`.
+
+## Instagram on the Photos page
+
+The Photos page shows your latest Instagram posts first, then the photos in `src/assets/img/photography/`.
+`scripts/fetch-instagram.mjs` pulls posts through the official Instagram API. It runs in the deploy workflow
+(daily, plus every push) when the `INSTAGRAM_TOKEN` repo secret is set; without it the page just shows local photos.
+
+To try it locally: `INSTAGRAM_TOKEN=... node scripts/fetch-instagram.mjs && npm run dev`.

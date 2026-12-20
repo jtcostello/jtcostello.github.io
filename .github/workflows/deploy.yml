@@ -4,6 +4,8 @@ on:
   push:
     branches: [master]
   workflow_dispatch:
+  schedule:
+    - cron: '17 10 * * *' # daily, to pick up new Instagram posts
 
 permissions:
   contents: write
@@ -22,6 +24,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Pull the latest Instagram posts (skipped if the secret isn't set).
+      - run: node scripts/fetch-instagram.mjs
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
       - run: npm run build
       - run: touch dist/.nojekyll
       # Publishes to the gh-pages branch, which GitHub Pages already serves.
@@ -31,3 +37,21 @@ jobs:
           publish_dir: ./dist
           publish_branch: gh-pages
           force_orphan: true
+
+  # Instagram tokens last 60 days. This keeps it fresh by refreshing weekly and
+  # saving the new token back to the repo secret. Needs a GH_SECRETS_PAT secret:
+  # a fine-grained token for this repo with "Secrets: read and write".
+  refresh-instagram-token:
+    if: github.event_name == 'schedule' && github.event.schedule == '17 10 * * *'
+    runs-on: ubuntu-latest
+    env:
+      TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+      PAT: ${{ secrets.GH_SECRETS_PAT }}
+    steps:
+      - name: Refresh token on Mondays
+        if: ${{ env.TOKEN != '' && env.PAT != '' }}
+        run: |
+          [ "$(date +%u)" = "1" ] || { echo "Not Monday, skipping"; exit 0; }
+          NEW=$(curl -sf "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=$TOKEN" | jq -r .access_token)
+          [ -n "$NEW" ] && [ "$NEW" != "null" ] || { echo "Refresh failed"; exit 1; }
+          echo "$NEW" | GH_TOKEN="$PAT" gh secret set INSTAGRAM_TOKEN --repo "$GITHUB_REPOSITORY"

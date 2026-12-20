@@ -12,7 +12,7 @@ const photos = await getPhotos();
 <Base title="Photos" description="Landscape and sports photography by Joey Costello." wide>
   <header class="page-head reveal">
     <h1>Photos</h1>
-    <p>I like to take landscape and sports photos, mostly around Michigan and on trips.</p>
+    <p>I like to take landscape and sports photos.</p>
   </header>
   <div class="ig-head reveal">
     <div class="who">
@@ -22,12 +22,22 @@ const photos = await getPhotos();
         <small>Latest from Instagram</small>
       </div>
     </div>
-    <a class="button" href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" size={16} /> Follow on Instagram</a>
+    <a class="button" href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" size={16} /> See more on Instagram</a>
   </div>
+  <!-- Newest first, filled left-to-right across 3 columns (single column on phones). -->
   <div class="gallery">
-    {photos.map((p, i) => (
-      <div class="reveal" style={`--i:${i % 3}`}>
-        <Figure src={p.path} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 340px" />
+    {[0, 1, 2].map((col) => (
+      <div class="gallery-col">
+        {photos.map((p, i) => i % 3 === col && (
+          <div class="photo reveal" style={`--i:${col}; order:${i}`}>
+            <Figure src={p.path} alt={p.caption ?? ''} sizes="(max-width: 600px) 100vw, 340px" />
+            {p.href && (
+              <a class="ig-link" href={p.href} target="_blank" rel="noopener" aria-label="View on Instagram" title="View on Instagram">
+                <Icon name="instagram" size={15} />
+              </a>
+            )}
+          </div>
+        ))}
       </div>
     ))}
   </div>
