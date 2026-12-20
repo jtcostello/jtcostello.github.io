@@ -102,6 +102,16 @@
     pdf: https://openreview.net/pdf?id=TAdeh1dLzu
     html: https://chesteklab.github.io/LINK_dataset/
   preview: temmar2025link.png
+- id: steinke2025patent
+  title: Interpolation methods for neural responses
+  authors:
+  - G. Karl Steinke
+  - Joseph T. Costello
+  venue: U.S. Patent 12,377,274
+  year: 2025
+  links:
+    patent: https://patents.google.com/patent/US12377274B2/en
+  preview: steinke2025patent.png
 - id: costello2024sparse
   title: Sparse neural networks enable low-power, implantable neural interfaces
   authors:
@@ -148,6 +158,16 @@
   links:
     pdf: https://proceedings.neurips.cc/paper_files/paper/2024/file/f1cf02ce09757f57c3b93c0db83181e0-Paper-Conference.pdf
   preview: cubillos2024kf.png
+- id: costello2024thesis
+  title: Toward high performance, power efficient brain-machine interfaces
+  authors:
+  - Joseph T. Costello
+  venue: PhD Dissertation, University of Michigan
+  year: 2024
+  links:
+    pdf: https://deepblue.lib.umich.edu/bitstream/2027.42/196073/1/costellj_1.pdf
+    doi: https://dx.doi.org/10.7302/25009
+  preview: costello2024thesis.png
 - id: costello2023rnn
   title: Balancing memorization and generalization in RNNs for high performance brain-machine Interfaces
   authors:

@@ -7,14 +7,14 @@ import { isMe } from '../lib/publications';
 interface Props { paper: CollectionEntry<'publications'> }
 const { paper } = Astro.props;
 const d = paper.data;
-const href = d.links.doi ?? d.links.html ?? d.links.pdf;
+const href = d.links.doi ?? d.links.patent ?? d.links.html ?? d.links.pdf;
 const LIMIT = 5;
 const meIdx = d.authors.findIndex(isMe);
 const limit = Math.max(LIMIT, meIdx + 1); // always show Joey
 const shown = d.authors.slice(0, limit);
 const rest = d.authors.slice(limit);
 const links = (
-  [['PDF', d.links.pdf], ['Paper', d.links.doi], ['Website', d.links.html], ['Code', d.links.code], ['Blog', d.links.blog]] as const
+  [['PDF', d.links.pdf], ['Paper', d.links.doi], ['Website', d.links.html], ['Code', d.links.code], ['Blog', d.links.blog], ['Patent', d.links.patent]] as const
 ).filter(([, u]) => u) as [string, string][];
 const last = shown.length + rest.length - 1;
 const first = isMe(d.authors[0] ?? '');

@@ -49,7 +49,7 @@ For interactive pieces, create a component in `src/components/` and import it at
 
 ## Publications
 
-Add entries to `src/data/papers.bib`. Extra fields the site understands: `preview={file.png}` (thumbnail in `src/assets/img/publication_preview/`), `pdf`, `html`, `code`, `blog`.
+Add entries to `src/data/publications.yaml` (newest first within a year; that order is kept on the page). Fields: `title`, `authors`, `venue`, `year`, optional `etAl`, `highlight`, `preview` (thumbnail file in `src/assets/img/publication_preview/`) and `links` (`pdf`, `doi`, `html`, `code`, `blog`, `patent`).
 
 ## Instagram on the Photos page
 
