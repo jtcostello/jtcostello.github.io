@@ -16,8 +16,9 @@ const links = (
   [['PDF', d.links.pdf], ['Paper', d.links.doi], ['Website', d.links.html], ['Code', d.links.code], ['Blog', d.links.blog]] as const
 ).filter(([, u]) => u) as [string, string][];
 const last = shown.length + rest.length - 1;
+const first = isMe(d.authors[0] ?? '');
 ---
-<article class="pub reveal">
+<article class:list={['pub reveal', { first }]}>
   <a class="thumb" href={href} tabindex="-1" aria-hidden="true"><PaperIcon name={d.icon ?? ''} /></a>
   <div>
     {href ? <a class="title" href={href}>{d.title}</a> : <div class="title">{d.title}</div>}
@@ -33,6 +34,7 @@ const last = shown.length + rest.length - 1;
     </div>
     <div class="venue">
       <em>{d.venue}</em>, {d.year}
+      {first && <span class="badge">First author</span>}
       {d.highlight && <span class="badge">{d.highlight}</span>}
     </div>
     {links.length > 0 && <div class="links">{links.map(([label, url]) => <a class="pill" href={url}>{label}</a>)}</div>}

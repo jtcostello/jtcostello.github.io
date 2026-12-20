@@ -313,3 +313,17 @@ a.title:hover { color: var(--accent); text-decoration: none; }
 .js .pub .paper-icon .a { stroke-dasharray: 160; stroke-dashoffset: 160; transition: stroke-dashoffset 1.4s var(--ease) 0.15s; }
 .js .pub.in .paper-icon .a { stroke-dashoffset: 0; }
 @media (prefers-reduced-motion: reduce) { .js .pub .paper-icon .a { stroke-dasharray: none; stroke-dashoffset: 0; } }
+
+/* First-author emphasis */
+.pub.first { position: relative; margin: -14px -16px; padding: 14px 16px; border-radius: 12px; background: linear-gradient(90deg, var(--accent-soft), transparent 85%); }
+.pub.first::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 2.5px; border-radius: 2px; background: var(--accent); }
+.pub.first .title { font-weight: 620; }
+.pub.first .thumb { background: var(--bg); border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); }
+@media (max-width: 560px) { .pub.first { margin: -10px -12px; padding: 10px 12px; } }
+.filter { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; gap: 2px; }
+.filter button { font: inherit; font-size: 0.82rem; color: var(--muted); background: none; border: 0; padding: 4px 12px; border-radius: 999px; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.filter button[aria-pressed='true'] { background: var(--text); color: var(--bg); }
+.pub-list[data-show='first'] .pub:not(.first) { display: none; }
+.pub-list[data-show='first'] .year-group:not(:has(.pub.first)) { display: none; }
+.paper-icon .t { fill: var(--muted); font: 600 10px var(--font); text-anchor: middle; }
+.paper-icon .bar { fill: var(--muted); opacity: 0.35; }

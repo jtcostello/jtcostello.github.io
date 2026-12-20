@@ -9,90 +9,132 @@ const { name } = Astro.props;
 const nodes = (pts: [number, number][], cls = 'n') =>
   pts.map(([x, y]) => `<circle class="${cls}" cx="${x}" cy="${y}" r="3.2"/>`).join('');
 
+const ticks = (x0: number, y: number, xs: number[], h = 5, cls = 'a') =>
+  `<path class="${cls}" d="${xs.map((x) => `M${x0 + x} ${y}v${h}`).join('')}"/>`;
+const lead = (x: number, y0: number, y1: number) =>
+  `<path class="m" d="M${x} ${y0}V${y1}"/>` +
+  [0, 1, 2, 3].map((i) => `<rect class="af" x="${x - 1.6}" y="${y1 - 2 - i * 4.2}" width="3.2" height="2.4" rx=".6"/>`).join('');
+
 const icons: Record<string, string> = {
+  // Sparse NNs on an implant: pruned network inside a chip, with a power budget meter.
   'sparse-network': `
-    <path class="d" d="M14 18 32 14M14 18 32 50M14 32 32 14M14 46 32 32M32 14 50 40M32 50 50 24M14 32 32 50"/>
-    <path class="a" d="M14 18 32 32M14 46 32 50M32 32 50 24M32 50 50 40M14 32 32 32M32 14 50 24"/>
-    ${nodes([[14, 18], [14, 32], [14, 46], [32, 14], [32, 32], [32, 50], [50, 24], [50, 40]])}`,
+    <rect class="d" x="5" y="9" width="54" height="40" rx="7"/>
+    <path class="d" d="M15 19 32 15M15 29 32 39M15 39 32 15M32 27 49 34M32 15 49 22M15 19 32 39"/>
+    <path class="a" d="M15 19 32 27M15 29 32 15M15 39 32 39M32 15 49 22M32 27 49 22M32 39 49 34"/>
+    ${nodes([[15, 19], [15, 29], [15, 39], [32, 15], [32, 27], [32, 39], [49, 22], [49, 34]])}
+    <rect class="m" x="20" y="54" width="24" height="5" rx="2.5"/><rect class="af" x="21.5" y="55.5" width="6" height="2" rx="1"/>`,
+  // 312 sessions over 1,242 days: stacked spike rasters drifting over time.
   'long-term-dataset': `
-    <path class="m" d="M10 52h44"/><path class="m" d="M50 49l4 3-4 3"/>
-    <path class="a" d="M14 12v6M20 12v6M29 12v6M38 12v6M47 12v6"/>
-    <path class="a" style="opacity:.75" d="M15 22v6M22 22v6M30 22v6M40 22v6M48 22v6"/>
-    <path class="a" style="opacity:.5" d="M17 32v6M24 32v6M33 32v6M41 32v6"/>
-    <path class="a" style="opacity:.3" d="M19 42v4M27 42v4M36 42v4M44 42v4"/>`,
+    <rect class="m" x="17" y="5" width="40" height="22" rx="3" style="opacity:.45"/>
+    <rect class="m" x="12" y="11" width="40" height="22" rx="3" style="opacity:.7"/>
+    <rect class="m" x="7" y="17" width="40" height="22" rx="3" fill="var(--bg)"/>
+    ${ticks(7, 21, [5, 9, 16, 24, 27, 33], 4)}${ticks(7, 27, [3, 11, 14, 20, 29, 35], 4)}${ticks(7, 33, [6, 8, 18, 22, 31, 36], 3)}
+    <path class="m" d="M7 50h50"/><path class="m" d="M7 47v6M24 48v4M40 48v4M57 47v6"/>
+    <path class="a" d="M7 58c6 0 6-4 12-4s6 4 12 4 6-4 12-4 6 4 14 4" style="opacity:.6"/>`,
+  // KalmanNet: a Kalman filter whose gain comes from a recurrent network.
   kalman: `
-    <path class="m" d="M8 48c10-2 14-24 24-24s14 16 24 10"/>
-    <ellipse class="a" cx="18" cy="38" rx="5" ry="8" transform="rotate(-30 18 38)"/>
-    <ellipse class="a" cx="32" cy="24" rx="7" ry="4"/>
-    <ellipse class="a" cx="47" cy="31" rx="4" ry="6" transform="rotate(30 47 31)"/>
-    <circle class="af" cx="18" cy="38" r="1.8"/><circle class="af" cx="32" cy="24" r="1.8"/><circle class="af" cx="47" cy="31" r="1.8"/>`,
+    <path class="m" d="M6 50c8-1 12-12 18-18s14-6 20-14 8-10 14-12"/>
+    <ellipse class="a" cx="14" cy="45" rx="3" ry="6" transform="rotate(50 14 45)"/>
+    <ellipse class="a" cx="30" cy="29" rx="3.5" ry="5" transform="rotate(60 30 29)"/>
+    <ellipse class="a" cx="47" cy="15" rx="2.5" ry="4" transform="rotate(55 47 15)"/>
+    <rect class="m" x="38" y="38" width="18" height="16" rx="4"/>
+    <text x="47" y="49.5" class="t">K</text>
+    <path class="m" d="M56 42c5 0 5 8 0 8"/><path class="m" d="M57 49l-1.5 1 1.5 1.5"/>`,
+  // RNN unrolled through time: spikes in, finger kinematics out.
   recurrent: `
-    <rect class="a" x="22" y="26" width="20" height="16" rx="5"/>
-    <path class="a" d="M42 34h6c4 0 6-3 6-7s-3-9-10-9H24c-5 0-8 3-8 8"/>
-    <path class="a" d="M13 23l3 4 3-4"/>
-    <path class="m" d="M8 34h14M42 34"/>
-    <path class="m" d="M16 54c4-6 8-6 12 0s8 6 12 0 8-6 12 0"/>`,
+    ${[8, 26, 44].map((x) => `<rect class="a" x="${x}" y="24" width="12" height="12" rx="3"/>`).join('')}
+    <path class="a" d="M20 30h6M38 30h6"/><path class="a" d="M23.5 28l2.5 2-2.5 2M41.5 28l2.5 2-2.5 2"/>
+    <path class="m" d="M14 44v-8M32 44v-8M50 44v-8M14 24v-6M32 24v-6M50 24v-6"/>
+    ${ticks(6, 49, [4, 6, 11, 18, 21, 28, 33, 39, 44, 48], 7, 'm')}
+    <path class="m" d="M6 12c6 0 8-8 14-8s8 10 14 10 8-8 14-8 6 4 10 4"/>`,
+  // Task context: the same finger movement with and without a spring load.
   'task-context': `
-    <path class="m" d="M10 50h44M10 50V12"/>
-    <path class="a" d="M12 44c8 0 10-26 18-26s10 18 22 18"/>
-    <path class="d" d="M12 46c8 0 12-20 20-20s10 12 20 12"/>
-    <rect class="af" x="40" y="10" width="6" height="6" rx="1.5"/><rect class="m" x="48" y="10" width="6" height="6" rx="1.5"/>`,
+    <path class="m" d="M8 54h48M8 54V10"/>
+    <path class="a" d="M10 46c8 0 10-30 18-30s10 24 24 24"/>
+    <path class="d" d="M10 48c9 0 12-22 20-22s10 16 22 16"/>
+    <path class="m" d="M40 8l3 3 3-6 3 6 3-6 3 6 3-3"/>`,
+  // 1000-channel wireless motes under the cortical surface, sending sparse packets.
   'motes-radio': `
-    ${[18, 28, 38, 48].flatMap((x) => [36, 46].map((y) => `<rect class="a" x="${x - 3}" y="${y - 3}" width="6" height="6" rx="1"/>`)).join('')}
-    <path class="m" d="M24 22c5-5 11-5 16 0M19 17c8-8 18-8 26 0M14 12c11-11 25-11 36 0"/>`,
+    <path class="m" d="M4 26c6-4 10 4 16 0s10 4 16 0 10 4 16 0 8 3 8 3"/>
+    ${[12, 22, 32, 42, 52].flatMap((x, i) => [36 + (i % 2) * 3, 46 + ((i + 1) % 2) * 3].map((y) => `<rect class="a" x="${x - 2.5}" y="${y - 2.5}" width="5" height="5" rx="1"/>`)).join('')}
+    <path class="m" d="M8 6v8M14 9v5M22 6v8M26 10v4M36 6v8M48 8v6M54 6v8"/>
+    <path class="d" d="M4 18h56"/>`,
+  // Fast individuated finger movements from a shallow feed-forward network.
   'fast-finger': `
-    <path class="m" d="M10 54c6-20 14-34 30-40"/>
-    <circle class="af" cx="44" cy="12" r="4"/>
-    <path class="a" d="M30 20h-10M28 27h-12M24 35h-10"/>
-    ${nodes([[46, 36], [46, 50], [56, 43]])}
-    <path class="m" d="M46 36 56 43M46 50 56 43"/>`,
+    <path class="m" d="M8 56V38a5 5 0 0 1 10 0v-14a5 5 0 0 1 10 0"/>
+    <path class="a" d="M28 24v-2c0-6 4-10 10-12"/>
+    <path class="a" d="M42 4c4 2 6 5 6 9M46 2c5 3 8 7 8 13" style="opacity:.55"/>
+    ${nodes([[38, 34], [38, 48], [50, 36], [50, 46], [58, 41]])}
+    <path class="m" d="M38 34 50 36M38 34 50 46M38 48 50 36M38 48 50 46M50 36 58 41M50 46 58 41"/>`,
+  // Thalamus segmented into nuclei from diffusion data, DBS lead in VIM.
   'thalamus-dbs': `
-    <ellipse class="m" cx="32" cy="40" rx="20" ry="13"/>
-    <path class="m" d="M32 27v26M12 40h40"/>
-    <path class="a" d="M38 6l-6 30"/>
-    <circle class="af" cx="32" cy="38" r="3" />
-    <circle class="a" cx="32" cy="38" r="8" style="opacity:.5"/>`,
+    <path class="m" d="M10 40c0-12 12-20 26-20s20 8 20 18-10 16-24 16S10 50 10 40z"/>
+    <path class="m" d="M22 23c2 10 0 20-6 28M36 20c-2 12-2 24 2 34M48 26c-6 6-8 16-6 26"/>
+    <path class="af" d="M36 20c-2 12-2 24 2 34-3 0-6-.2-6-.2-2-10-3-22-8-31 4-2 8-2.8 12-2.8z" style="opacity:.25"/>
+    ${lead(30, 2, 40)}
+    <ellipse class="a" cx="30" cy="35" rx="7" ry="9"/>`,
+  // STN DBS and its effect on speech.
   'speech-dbs': `
-    <path class="a" d="M14 6v26"/><rect class="af" x="12" y="26" width="4" height="4" rx="1"/><rect class="af" x="12" y="20" width="4" height="3" rx="1"/>
-    <path class="m" d="M10 46h2M16 40v12M22 34v24M28 42v8M34 30v32M40 38v16M46 43v6M52 36v20"/>`,
+    <ellipse class="m" cx="16" cy="34" rx="10" ry="6" transform="rotate(-20 16 34)"/>
+    ${lead(16, 2, 30)}
+    <path class="a" d="M30 40v-4M34 44v-12M38 48v-20M42 42v-8M46 46v-16M50 40v-4M54 43v-10M58 40v-4"/>
+    <path class="m" d="M28 56c4-3 8-3 12 0s8 3 12 0"/>`,
+  // Patient-specific activation volumes and fiber tracts around the STN.
   'activation-volume': `
-    <path class="m" d="M32 4v34"/>
-    <rect class="af" x="29.5" y="28" width="5" height="3" rx="1"/><rect class="af" x="29.5" y="34" width="5" height="3" rx="1"/>
-    <path class="a" d="M32 22c10 0 16 8 16 16s-8 16-16 16-16-7-16-16 6-16 16-16z"/>
-    <path class="a" style="opacity:.55" d="M32 26c7 0 11 6 11 12s-5 11-11 11-11-5-11-11 4-12 11-12z"/>
-    <path class="d" d="M8 46c8-6 14 4 24 0s16-6 24 0"/>`,
+    <path class="m" d="M4 50c10-14 18-18 28-18s20 6 28-6" style="opacity:.6"/>
+    <path class="m" d="M4 58c12-10 20-12 30-12s18 2 26-10" style="opacity:.6"/>
+    ${lead(32, 2, 34)}
+    <ellipse class="a" cx="32" cy="30" rx="11" ry="9"/>
+    <ellipse class="a" cx="32" cy="30" rx="6" ry="5" style="opacity:.6"/>`,
+  // Near-infrared power through tissue to a free-floating mote; data back out.
   'nir-link': `
-    <path class="a" d="M20 6v18M32 6v18M44 6v18"/><path class="a" d="M17 20l3 4 3-4M29 20l3 4 3-4M41 20l3 4 3-4"/>
-    <path class="m" d="M8 30h48"/><path class="d" d="M8 35h48"/>
-    <rect class="af" x="27" y="44" width="10" height="10" rx="2"/>
-    <path class="m" d="M42 49c3-3 6-3 9 0"/>`,
+    <path class="m" d="M4 18h56"/><path class="m" d="M4 24c8-3 16 3 24 0s16 3 32 0"/>
+    <path class="a" d="M18 2c2 2-2 4 0 6s-2 4 0 6M26 2c2 2-2 4 0 6s-2 4 0 6M34 2c2 2-2 4 0 6s-2 4 0 6"/>
+    <path class="a" d="M26 28v12" style="opacity:.6"/><path class="a" d="M23 37l3 4 3-4" style="opacity:.6"/>
+    <rect class="af" x="21" y="44" width="10" height="10" rx="2"/>
+    <path class="d" d="M42 52V28"/><path class="m" d="M39 31l3-3 3 3"/>`,
+  // Recording IC that keeps working under strong light.
   'light-chip': `
-    <rect class="a" x="18" y="22" width="28" height="28" rx="4"/>
-    <path class="m" d="M24 22v-4M32 22v-4M40 22v-4M24 50v4M32 50v4M40 50v4M18 30h-4M18 42h-4M46 30h4M46 42h4"/>
-    <circle class="af" cx="50" cy="12" r="4"/><path class="a" d="M50 3v2M59 12h-2M56 6l-1.5 1.5M44 6l1.5 1.5"/>
-    <path class="m" d="M26 36h4l3-6 4 12 3-6h2"/>`,
+    <rect class="m" x="14" y="20" width="36" height="36" rx="4"/>
+    <path class="m" d="M22 20v-3M30 20v-3M38 20v-3M22 56v3M30 56v3M38 56v3M14 28h-3M14 38h-3M14 48h-3M50 28h3M50 38h3M50 48h3"/>
+    <path class="a" d="M18 38h6l3-8 4 16 4-12 3 6h8"/>
+    <circle class="af" cx="52" cy="8" r="3.5"/><path class="a" d="M52 0v2M60 8h-2M58 2l-1.5 1.5M46 2l1.5 1.5M44 8h2"/>
+    <path class="a" d="M48 12l-6 6M44 9l-5 5" style="opacity:.5"/>`,
+  // Same IC used to predict motor output from wireless NIR-powered recordings.
   'light-chip-decode': `
-    <rect class="a" x="8" y="22" width="22" height="22" rx="4"/>
-    <circle class="af" cx="10" cy="10" r="3.5"/><path class="a" d="M17 9h3M14 15l2 2"/>
-    <path class="m" d="M30 33h8"/><path class="m" d="M35 30l3 3-3 3"/>
-    <path class="a" d="M42 46c2-10 6-16 14-20"/><circle class="af" cx="56" cy="26" r="2.5"/>`,
+    <rect class="m" x="4" y="22" width="24" height="24" rx="4"/>
+    <path class="a" d="M8 34h4l2-5 3 10 2-6h5"/>
+    <circle class="af" cx="10" cy="9" r="3"/><path class="a" d="M10 2v1.5M17 9h-1.5M15 4l-1 1M16 14l-3 4"/>
+    <path class="m" d="M28 34h6"/><path class="m" d="M31.5 31.5l2.5 2.5-2.5 2.5"/>
+    <path class="m" d="M38 54h22M38 54V16"/><path class="a" d="M40 48c6 0 6-24 12-24s5 10 8 10"/>`,
+  // A 260×274 µm mote: photovoltaic cell, recording front-end, RF uplink.
   micromote: `
-    <rect class="af" x="26" y="30" width="12" height="12" rx="2"/>
-    <path class="m" d="M26 50h12M26 48v4M38 48v4M46 30v12M44 30h4M44 42h4"/>
-    <path class="a" d="M24 22c5-5 11-5 16 0M19 16c8-8 18-8 26 0"/>`,
+    <rect class="a" x="18" y="24" width="24" height="24" rx="2"/>
+    <rect class="af" x="21" y="27" width="10" height="10" rx="1" style="opacity:.35"/>
+    <path class="m" d="M33 29h6M33 33h6M21 41h18M21 44h12"/>
+    <path class="m" d="M18 54h24M18 52v4M42 52v4M48 24v24M46 24h4M46 48h4"/>
+    <path class="a" d="M23 16c4-4 10-4 14 0M18 11c7-7 17-7 24 0" style="opacity:.7"/>`,
+  // Neural networks reproduce the true velocity distribution; linear decoders don't.
   'linear-vs-nonlinear': `
-    <path class="m" d="M10 52h44M10 52V10"/>
-    <path class="d" d="M12 48 54 16"/>
-    <path class="a" d="M12 48c10-2 14-30 22-30s12 10 20 4"/>
-    <g class="pts"><circle cx="16" cy="44" r="1.8"/><circle cx="22" cy="34" r="1.8"/><circle cx="28" cy="22" r="1.8"/><circle cx="35" cy="18" r="1.8"/><circle cx="42" cy="22" r="1.8"/><circle cx="50" cy="22" r="1.8"/></g>`,
+    <path class="m" d="M6 54h52"/>
+    ${[8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52].map((x, i) => { const h = [3, 6, 11, 18, 24, 28, 26, 20, 14, 9, 5, 3][i]; return `<rect class="bar" x="${x}" y="${54 - h * 1.3}" width="3.2" height="${h * 1.3}" rx=".8"/>`; }).join('')}
+    <path class="a" d="M8 52c6 0 10-34 22-34s14 34 24 34"/>
+    <path class="d" d="M16 54c6-2 8-44 14-44s8 42 14 44"/>`,
+  // Brain-controlled FES moving wrist and fingers together.
   'fes-hand': `
-    <path class="m" d="M18 56V36c0-3-6-8-6-12 0-2 3-3 5 0l5 7V12a3 3 0 0 1 6 0v16V8a3 3 0 0 1 6 0v20V11a3 3 0 0 1 6 0v19-11a3 3 0 0 1 6 0v21c0 9-6 16-12 16H18"/>
-    <path class="a" d="M54 4l-6 10h6l-6 10"/>`,
+    <path class="m" d="M4 40h18c4 0 6-2 9-2h10c4 0 6 4 4 6l-6 2h6c4 0 6 4 2 6H30c-6 0-8 2-12 2H4"/>
+    <path class="a" d="M46 30c6 2 9 8 8 14M24 26c4-4 10-4 14 0" style="opacity:.7"/>
+    <path class="a" d="M52 41l2 3 3-2M35 24l3 2-1 3" style="opacity:.7"/>
+    <path class="af" d="M12 22l-4 8h5l-3 8 8-10h-5l3-6z"/>`,
+  // Implanted EMG in a residual limb: control stays stable for months without recalibration.
   'emg-stable': `
-    <path class="a" d="M6 22h10l2-8 3 16 3-20 3 22 3-14 2 4h26"/>
-    <path class="m" d="M8 46h48"/>
-    ${[12, 22, 32, 42, 52].map((x) => `<path class="m" d="M${x} 43v6"/>`).join('')}
-    <path class="d" d="M8 38h48"/>`,
+    <path class="m" d="M2 15h22c5 0 9 3 9 7s-4 7-9 7H2"/>
+    <path class="m" d="M10 22c4-2 10-2 14 0" style="opacity:.5"/>
+    <rect class="af" x="12" y="17.5" width="3" height="3" rx=".8"/><rect class="af" x="20" y="23.5" width="3" height="3" rx=".8"/>
+    <path class="a" d="M36 22h4l2-8 3 16 3-14 2 10 2-4h8"/>
+    <path class="m" d="M6 56h52M6 56V38"/>
+    <path class="a" d="M8 44c6 0 8-2 14-2s10 2 16 1 10-1 18-1"/>
+    ${[14, 26, 38, 50].map((x) => `<path class="m" d="M${x} 54v4"/>`).join('')}`,
 };
 const body = icons[name] ?? icons['sparse-network'];
 ---
