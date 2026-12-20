@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import PaperIcon from './PaperIcon.astro';
+import { Image } from 'astro:assets';
+import { loadImage } from '../lib/images';
 import { isMe } from '../lib/publications';
 
 interface Props { paper: CollectionEntry<'publications'> }
@@ -17,9 +18,14 @@ const links = (
 ).filter(([, u]) => u) as [string, string][];
 const last = shown.length + rest.length - 1;
 const first = isMe(d.authors[0] ?? '');
+const preview = d.preview ? await loadImage('publication_preview/' + d.preview) : undefined;
 ---
-<article class:list={['pub reveal', { first }]}>
-  <a class="thumb" href={href} tabindex="-1" aria-hidden="true"><PaperIcon name={d.icon ?? ''} /></a>
+<article class:list={['pub reveal', { first, 'no-thumb': !preview }]}>
+  {preview && (
+    <a class="thumb" href={href} tabindex="-1" aria-hidden="true">
+      <Image src={preview} alt="" width={192} format="webp" />
+    </a>
+  )}
   <div>
     {href ? <a class="title" href={href}>{d.title}</a> : <div class="title">{d.title}</div>}
     <div class="authors">
@@ -34,7 +40,6 @@ const first = isMe(d.authors[0] ?? '');
     </div>
     <div class="venue">
       <em>{d.venue}</em>, {d.year}
-      {first && <span class="badge">First author</span>}
       {d.highlight && <span class="badge">{d.highlight}</span>}
     </div>
     {links.length > 0 && <div class="links">{links.map(([label, url]) => <a class="pill" href={url}>{label}</a>)}</div>}

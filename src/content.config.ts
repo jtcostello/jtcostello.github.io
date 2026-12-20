@@ -34,7 +34,7 @@ const publications = defineCollection({
       .object({ pdf: z.string(), doi: z.string(), html: z.string(), code: z.string(), blog: z.string() })
       .partial()
       .default({}),
-    icon: z.string().optional(),
+    preview: z.string().optional(), // file in src/assets/img/publication_preview/
     highlight: z.string().optional(),
   }),
 });
