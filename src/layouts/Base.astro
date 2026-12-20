@@ -1,0 +1,73 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { site, nav } from '../data/site';
+import ogDefault from '../assets/img/prof_pic.jpg';
+import { getImage } from 'astro:assets';
+
+interface Props { title?: string; description?: string; wide?: boolean }
+const { title, description = site.description, wide = false } = Astro.props;
+const pageTitle = title ? `${title} · ${site.title}` : site.title;
+const path = Astro.url.pathname;
+const og = await getImage({ src: ogDefault, width: 1200, format: 'jpg' });
+const ogUrl = new URL(og.src, Astro.site).href;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(path, Astro.site)} />
+    <meta property="og:image" content={ogUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#ffffff" />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var t = localStorage.getItem('theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        d.dataset.theme = t;
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container bar">
+        <a class="brand" href="/"><b>{site.firstName}</b> {site.lastName}</a>
+        <nav class="nav" aria-label="Main">
+          {nav.map((n) => (
+            <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
+          ))}
+          <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+            <span class="sun"><Icon name="sun" size={18} /></span>
+            <span class="moon"><Icon name="moon" size={18} /></span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class:list={['container', { wide }]}>
+        <slot />
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <span>© {year} {site.title}</span>
+        <span><a href="https://github.com/jtcostello/jtcostello.github.io">Source</a></span>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

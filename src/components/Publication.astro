@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import type { Paper } from '../lib/bib';
+import { isMe } from '../lib/bib';
+import { loadImage } from '../lib/images';
+
+interface Props { paper: Paper; showAll?: boolean }
+const { paper } = Astro.props;
+const f = paper.fields;
+const preview = f.preview ? await loadImage('publication_preview/' + f.preview) : undefined;
+const href = f.html ?? f.pdf ?? (f.doi ? `https://doi.org/${f.doi}` : undefined);
+const LIMIT = 5;
+const meIdx = paper.authors.findIndex(isMe);
+// Always show Joey even if he's past the limit.
+const limit = Math.max(LIMIT, meIdx + 1);
+const shown = paper.authors.slice(0, limit);
+const rest = paper.authors.slice(limit);
+const links = [
+  ['PDF', f.pdf], ['HTML', f.html && f.html !== href ? f.html : undefined], ['Code', f.code], ['Blog', f.blog],
+].filter(([, u]) => u) as [string, string][];
+const sep = (i: number, n: number) => (i < n - 1 ? ', ' : '');
+---
+<article class:list={['pub reveal', { 'no-thumb': !preview }]}>
+  {preview && (
+    <a class="thumb" href={href} tabindex="-1" aria-hidden="true">
+      <Image src={preview} alt="" width={192} format="webp" />
+    </a>
+  )}
+  <div>
+    {href ? <a class="title" href={href}>{paper.title}</a> : <div class="title">{paper.title}</div>}
+    <div class="authors">
+      {shown.map((a, i) => <>{isMe(a) ? <span class="me">{a}</span> : a}{sep(i, shown.length + rest.length)}</>)}
+      {rest.length > 0 && (
+        <>
+          <button type="button" data-more-authors>+{rest.length} more</button>
+          <span class="rest" hidden>{rest.join(', ')}</span>
+        </>
+      )}
+    </div>
+    <div class="venue">{paper.venue}{paper.venue ? ', ' : ''}{paper.year}</div>
+    {links.length > 0 && (
+      <div class="links">{links.map(([label, url]) => <a class="pill" href={url}>{label}</a>)}</div>
+    )}
+  </div>
+</article>

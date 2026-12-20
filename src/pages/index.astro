@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Publication from '../components/Publication.astro';
+import Figure from '../components/Figure.astro';
+import portrait from '../assets/img/prof_pic.jpg';
+import { site, socials } from '../data/site';
+import { getProjects } from '../lib/projects';
+import { papers } from '../lib/bib';
+import { getPhotos } from '../lib/photos';
+
+const projects = await getProjects();
+const featured = (projects.filter((p) => p.data.featured).length ? projects.filter((p) => p.data.featured) : projects).slice(0, 3);
+const recentPapers = papers.slice(0, 3);
+const photos = (await getPhotos()).slice(0, 6);
+---
+<Base wide>
+  <section class="hero">
+    <div>
+      <h1 class="reveal"><b>{site.firstName}</b> {site.lastName}</h1>
+      <p class="tagline reveal" style="--i:1">{site.tagline}</p>
+      <div class="reveal" style="--i:2">
+        <p>
+          I'm a postdoc researcher at the University of Michigan working on algorithms for brain-computer interfaces.
+          My research in the <a href="https://www.willseylab.org/">Willsey lab</a> focuses on scaling real-time BCIs
+          to decode whole-body movements, and on improving the accuracy of brain-to-speech models.
+        </p>
+        <p>
+          Outside of research, I like to do circuits, ML, and woodworking <a href="/projects/">projects</a>, take
+          outdoor <a href="/photography/">photos</a>, play with my dog, go on bike and trail running{" "}
+          <a href="https://www.strava.com/athletes/18147987">adventures</a>, and race triathlon at the national level.
+          I also help coach the <a href="https://www.instagram.com/umichtriathlon/">UMich Triathlon Club</a>.
+        </p>
+      </div>
+      <ul class="socials reveal" style="--i:3">
+        <li><a data-email-user={site.emailUser} data-email-domain={site.emailDomain} href="/cv/" aria-label="Email" title="Email"><Icon name="mail" /></a></li>
+        {socials.map((s) => (
+          <li><a href={s.href} aria-label={s.label} title={s.label} target="_blank" rel="noopener"><Icon name={s.icon} size={19} /></a></li>
+        ))}
+      </ul>
+    </div>
+    <div class="portrait reveal" style="--i:1">
+      <Image src={portrait} alt="Joey Costello" widths={[256, 440, 660]} sizes="(max-width: 680px) 128px, 220px" format="webp" loading="eager" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head reveal">
+      <h2>Projects</h2>
+      <a class="more" href="/projects/">All projects <Icon name="right" size={16} /></a>
+    </div>
+    <div class="cards">
+      {featured.map((p, i) => <ProjectCard project={p} index={i} />)}
+    </div>
+  </section>
+
+  <section class="section" style="max-width: var(--max)">
+    <div class="section-head reveal">
+      <h2>Recent publications</h2>
+      <a class="more" href="/publications/">All publications <Icon name="right" size={16} /></a>
+    </div>
+    <div class="pubs">
+      {recentPapers.map((p) => <Publication paper={p} />)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head reveal">
+      <h2>Photos</h2>
+      <a class="more" href="/photography/">See more <Icon name="right" size={16} /></a>
+    </div>
+    <div class="strip reveal">
+      {photos.map((p) => <Figure src={p.path} sizes="(max-width: 640px) 33vw, 170px" />)}
+    </div>
+  </section>
+</Base>

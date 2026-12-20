@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../lib/projects';
+const projects = await getProjects();
+---
+<Base title="Projects" description="Side projects by Joey Costello: circuits, ML, apps, and woodworking." wide>
+  <header class="page-head reveal">
+    <h1>Projects</h1>
+    <p>Things I've built outside the lab: circuits, apps, ML experiments, and the occasional piece of furniture.</p>
+  </header>
+  <div class="cards">
+    {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
+  </div>
+</Base>

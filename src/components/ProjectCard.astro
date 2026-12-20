@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { projectYear } from '../lib/projects';
+
+interface Props { project: CollectionEntry<'projects'>; index?: number }
+const { project, index = 0 } = Astro.props;
+const d = project.data;
+const href = d.link ?? `/projects/${project.id}/`;
+const external = !!d.link;
+---
+<a class="card reveal" style={`--i:${index % 3}`} href={href} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+  <div class:list={['thumb', { contain: d.coverFit === 'contain' }]}>
+    <Image src={d.cover} alt="" widths={[360, 540, 720]} sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 340px" format="webp" quality={75} />
+  </div>
+  <div class="body">
+    <h3>{d.title} <Icon name="arrow" size={16} /></h3>
+    <p>{d.description}</p>
+    <div class="meta">
+      {projectYear(d.date) && <span>{projectYear(d.date)}</span>}
+      {d.tags.map((t) => <span class="tag">{t}</span>)}
+    </div>
+  </div>
+</a>

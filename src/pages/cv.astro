@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const cvPdf = '/assets/pdf/J_CostelloCVSept2023.pdf';
+const experience = [
+  { when: '2024 – now', what: 'Postdoctoral Researcher', where: 'Willsey Lab, University of Michigan' },
+  { when: '2020 – 2024', what: 'PhD Researcher', where: "Chestek Lab, University of Michigan · BCI decoding algorithms" },
+  { when: 'Earlier', what: 'Neuromodulation Algorithms Intern', where: 'Boston Scientific · closed-loop DBS' },
+  { when: 'Earlier', what: 'Undergraduate Researcher', where: 'Patil Lab, University of Michigan · patient-specific DBS brain maps' },
+];
+const education = [
+  { when: '2020 – 2024', what: 'PhD, Electrical Engineering', where: 'University of Michigan, Ann Arbor' },
+  { when: '2016 – 2020', what: 'BS, Electrical Engineering', where: 'University of Michigan, Ann Arbor' },
+];
+---
+<Base title="CV" description="CV of Joey Costello.">
+  <header class="page-head reveal">
+    <h1>CV</h1>
+    <p>Ann Arbor, MI</p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap">
+      <a class="button" href={cvPdf}><Icon name="file" size={16} /> Download PDF</a>
+      <a class="button ghost" data-email-user={site.emailUser} data-email-domain={site.emailDomain} href="#"><Icon name="mail" size={16} /> Email me</a>
+    </div>
+  </header>
+  <h2 class="reveal">Experience</h2>
+  <ul class="timeline reveal">
+    {experience.map((e) => <li><span class="when">{e.when}</span><div><div class="what">{e.what}</div><div class="where">{e.where}</div></div></li>)}
+  </ul>
+  <h2 class="reveal">Education</h2>
+  <ul class="timeline reveal">
+    {education.map((e) => <li><span class="when">{e.when}</span><div><div class="what">{e.what}</div><div class="where">{e.where}</div></div></li>)}
+  </ul>
+</Base>

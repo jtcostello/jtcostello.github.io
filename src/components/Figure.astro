@@ -1,0 +1,30 @@
+---
+// Usage in a project .mdx file:
+//   <Figure src="ledtable/50 final 1.jpg" alt="Finished table" caption="Optional caption" />
+// `src` is relative to src/assets/img. .mp4 files play as silent looping clips.
+import { Image, getImage } from 'astro:assets';
+import { loadImage, loadVideo } from '../lib/images';
+
+interface Props { src: string; alt?: string; caption?: string; sizes?: string; zoom?: boolean; class?: string }
+const { src, alt = '', caption, sizes = '(max-width: 820px) 100vw, 760px', zoom = true, class: cls } = Astro.props;
+
+const isVideo = /\.(mp4|webm)$/i.test(src);
+let img, large;
+if (!isVideo) {
+  img = await loadImage(src);
+  large = await getImage({ src: img, width: Math.min(img.width, 2000), format: 'webp' });
+}
+const video = isVideo ? await loadVideo(src) : undefined;
+---
+<figure class:list={['figure', cls]}>
+  {isVideo ? (
+    <video src={video} autoplay muted loop playsinline preload="metadata" aria-label={alt}></video>
+  ) : zoom ? (
+    <a class="zoomable" href={large!.src} data-pswp-width={large!.attributes.width} data-pswp-height={large!.attributes.height} aria-label={alt || 'Open image'}>
+      <Image src={img!} alt={alt} widths={[400, 800, 1200, 1600].filter((w) => w <= img!.width)} sizes={sizes} format="webp" quality={78} />
+    </a>
+  ) : (
+    <Image src={img!} alt={alt} widths={[400, 800, 1200].filter((w) => w <= img!.width)} sizes={sizes} format="webp" quality={78} />
+  )}
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

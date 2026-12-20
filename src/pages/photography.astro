@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Figure from '../components/Figure.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { getPhotos } from '../lib/photos';
+import avatar from '../assets/img/prof_pic.jpg';
+
+const photos = await getPhotos();
+---
+<Base title="Photos" description="Landscape and sports photography by Joey Costello." wide>
+  <header class="page-head reveal">
+    <h1>Photos</h1>
+    <p>I like to take landscape and sports photos, mostly around Michigan and on trips.</p>
+  </header>
+  <div class="ig-head reveal">
+    <div class="who">
+      <div class="avatar"><Image src={avatar} alt="" width={96} format="webp" /></div>
+      <div>
+        <div class="handle">@joeycoutside</div>
+        <small>Latest from Instagram</small>
+      </div>
+    </div>
+    <a class="button" href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" size={16} /> Follow on Instagram</a>
+  </div>
+  <div class="gallery">
+    {photos.map((p, i) => (
+      <div class="reveal" style={`--i:${i % 3}`}>
+        <Figure src={p.path} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 340px" />
+      </div>
+    ))}
+  </div>
+  <p class="reveal" style="text-align:center; margin-top: 36px">
+    <a class="button ghost" href={site.instagram} target="_blank" rel="noopener">More on Instagram <Icon name="arrow" size={16} /></a>
+  </p>
+</Base>
