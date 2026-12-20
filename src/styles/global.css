@@ -158,7 +158,7 @@ main { padding: 56px 0 96px; min-height: 70vh; }
 .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); text-decoration: none; border-color: transparent; }
 .card .thumb { aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-soft); }
 .card .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
-.card .thumb.contain img { object-fit: contain; padding: 14%; }
+.card .thumb.contain img { object-fit: contain; padding: 5%; }
 :root[data-theme='dark'] .card .thumb.contain { background: #e9e9e6; }
 .card:hover .thumb img { transform: scale(1.04); }
 .card .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
