@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Publication from '../components/Publication.astro';
+import { getPublications } from '../lib/publications';
+
+const papers = await getPublications();
+const years = [...new Set(papers.map((p) => p.data.year))];
+---
+<Base title="Research" description="Joey Costello's research on brain-computer interfaces: real-time neural decoding, speech BCIs, and low-power neural networks for implantable devices.">
+  <header class="page-head reveal">
+    <h1>Research</h1>
+  </header>
+  <section class="research-intro reveal">
+    <p>
+      I build algorithms that turn brain activity into movement and speech. My work sits between machine learning and
+      neural engineering: decoders that are accurate enough for real-time use, efficient enough to run on implantable
+      hardware, and stable over months and years of recordings.
+    </p>
+    <p>
+      I'm currently a postdoc in the <a href="https://www.willseylab.org/">Willsey lab</a> at the University of Michigan, working on:
+    </p>
+    <ul class="focus">
+      <li><span>Whole-body BCIs.</span> Scaling real-time intracortical decoding from fingers to the whole body.</li>
+      <li><span>Brain-to-speech.</span> Improving the accuracy of models that decode attempted speech.</li>
+      <li><span>Efficient decoders.</span> Small, sparse neural networks that fit the power budget of an implant.</li>
+    </ul>
+    <p class="muted">
+      During my PhD in <a href="https://chestekresearch.engin.umich.edu/">Cindy Chestek's lab</a> I worked on neural-network
+      decoders for dexterous finger control and low-power BCI hardware. Before that I modeled deep brain stimulation
+      with <a href="https://www.neuroengineer.org/">Parag Patil</a> and developed closed-loop DBS algorithms during an
+      internship at Boston Scientific.
+    </p>
+  </section>
+
+  <div class="section-head reveal" style="margin-top: 64px">
+    <h2>Publications</h2>
+    <a class="more" href="https://scholar.google.com/citations?user=BwHH0TYAAAAJ">Google Scholar ↗</a>
+  </div>
+  {years.map((y) => (
+    <section class="year-group">
+      <div class="year">{y}</div>
+      <div class="pubs">
+        {papers.filter((p) => p.data.year === y).map((p) => <Publication paper={p} />)}
+      </div>
+    </section>
+  ))}
+</Base>

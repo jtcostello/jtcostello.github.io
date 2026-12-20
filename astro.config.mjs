@@ -7,4 +7,5 @@ export default defineConfig({
   site: 'https://jtcostello.github.io',
   integrations: [mdx(), sitemap()],
   trailingSlash: 'ignore',
+  redirects: { '/publications': '/research' },
 });

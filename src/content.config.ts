@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 // Each project is one .mdx file in src/content/projects/.
@@ -21,4 +21,22 @@ const projects = defineCollection({
     }),
 });
 
-export const collections = { projects };
+// Papers live in one YAML file: src/data/publications.yaml
+const publications = defineCollection({
+  loader: file('src/data/publications.yaml'),
+  schema: z.object({
+    title: z.string(),
+    authors: z.array(z.string()),
+    etAl: z.boolean().default(false),
+    venue: z.string(),
+    year: z.number(),
+    links: z
+      .object({ pdf: z.string(), doi: z.string(), html: z.string(), code: z.string(), blog: z.string() })
+      .partial()
+      .default({}),
+    icon: z.string().optional(),
+    highlight: z.string().optional(),
+  }),
+});
+
+export const collections = { projects, publications };

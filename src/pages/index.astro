@@ -8,12 +8,12 @@ import Figure from '../components/Figure.astro';
 import portrait from '../assets/img/prof_pic.jpg';
 import { site, socials } from '../data/site';
 import { getProjects } from '../lib/projects';
-import { papers } from '../lib/bib';
+import { getPublications } from '../lib/publications';
 import { getPhotos } from '../lib/photos';
 
 const projects = await getProjects();
 const featured = (projects.filter((p) => p.data.featured).length ? projects.filter((p) => p.data.featured) : projects).slice(0, 3);
-const recentPapers = papers.slice(0, 3);
+const recentPapers = (await getPublications()).slice(0, 3);
 const photos = (await getPhotos()).slice(0, 6);
 ---
 <Base wide>
@@ -59,7 +59,7 @@ const photos = (await getPhotos()).slice(0, 6);
   <section class="section" style="max-width: var(--max)">
     <div class="section-head reveal">
       <h2>Recent publications</h2>
-      <a class="more" href="/publications/">All publications <Icon name="right" size={16} /></a>
+      <a class="more" href="/research/">All research <Icon name="right" size={16} /></a>
     </div>
     <div class="pubs">
       {recentPapers.map((p) => <Publication paper={p} />)}
