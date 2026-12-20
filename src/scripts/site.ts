@@ -62,3 +62,13 @@ if (document.querySelector('a.zoomable')) {
   });
   lightbox.init();
 }
+
+document.querySelectorAll<HTMLButtonElement>('.brief-toggle').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const p = btn.closest('.pub')?.querySelector<HTMLElement>('.brief');
+    if (!p) return;
+    const open = p.hidden;
+    p.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+});

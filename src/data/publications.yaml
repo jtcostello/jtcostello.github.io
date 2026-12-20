@@ -78,6 +78,20 @@
     pdf: https://www.biorxiv.org/content/10.1101/2024.12.17.628936v1.full.pdf
     doi: https://doi.org/10.1101/2024.12.17.628936
   preview: costello2024.png
+  brief: >-
+    Recent advances in brain-machine interfaces (BMIs) using neural network decoders and increased
+    channel count have improved the restoration of speech and motor function, but at the cost of
+    higher power consumption. For wireless, implantable BMIs to be clinically viable, power
+    consumption must be limited to prevent thermal tissue damage and enable long use without
+    frequent charging. Here, we show how neural network "pruning" creates sparse decoders that
+    require fewer computations and active channels for reduced power consumption. Across multiple
+    movement decoding tasks using brain and muscle signals, recurrent neural network decoders can be
+    compressed by over 100x while maintaining strong performance, enabling decoding on the implant
+    with <1% power increase compared to decoding externally. Pruning also allows for deactivating up
+    to 89% of channels, reducing BMI power by up to 5x. Counterintuitively, our findings suggest
+    that BMIs employing a subset of a larger number of channels may achieve lower power consumption
+    than BMIs with fewer channels, for a given performance level. These results suggest a path
+    toward power-efficient, implantable BMIs suitable for long-term clinical use.
 - id: temmar2025ann
   title: Investigating the benefits of artificial neural networks over linear approaches to BMI decoding
   authors:
@@ -185,6 +199,22 @@
     pdf: https://www.biorxiv.org/content/biorxiv/early/2023/05/28/2023.05.28.542435.full.pdf
   highlight: Spotlight
   preview: costello2023.png
+  brief: >-
+    Brain-machine interfaces (BMIs) can restore motor function to people with paralysis but are
+    currently limited by the accuracy of real-time decoding algorithms. Recurrent neural networks
+    (RNNs) using modern training techniques have shown promise in accurately predicting movements
+    from neural signals but have yet to be rigorously evaluated against other decoding algorithms in
+    a closed-loop setting. Here we compared RNNs to other neural network architectures in real-time,
+    continuous decoding of finger movements using intracortical signals from nonhuman primates.
+    Across one and two finger online tasks, LSTMs (a type of RNN) outperformed convolutional and
+    transformer-based neural networks, averaging 18% higher throughput than the convolution network.
+    On simplified tasks with a reduced movement set, RNN decoders were allowed to memorize movement
+    patterns and matched able-bodied control. Performance gradually dropped as the number of
+    distinct movements increased but did not go below fully continuous decoder performance. Finally,
+    in a two-finger task where one degree-of-freedom had poor input signals, we recovered functional
+    control using RNNs trained to act both like a movement classifier and continuous decoder. Our
+    results suggest that RNNs can enable functional real-time BMI control by learning and generating
+    accurate movement patterns.
 - id: mender2023impact
   title: The Impact of Task Context on Predicting Finger Movements in a Brain-Machine Interface
   authors:
@@ -221,6 +251,23 @@
     pdf: https://iopscience.iop.org/article/10.1088/1741-2552/ac7352/pdf
     doi: https://doi.org/10.1088/1741-2552/ac7352
   preview: costello2022motes.png
+  brief: >-
+    Brain-machine interfaces (BMIs) have the potential to restore motor function but are currently
+    limited by electrode count and long-term recording stability. These challenges may be solved
+    through the use of free-floating 'motes' which wirelessly transmit recorded neural signals, if
+    power consumption can be kept within safe levels when scaling to thousands of motes. Here, we
+    evaluated a pulse-interval modulation (PIM) communication scheme for infrared (IR)-based motes
+    that aims to reduce the wireless data rate and system power consumption. To test PIM's ability
+    to efficiently communicate neural information, we simulated the communication scheme in a real-
+    time closed-loop BMI with non-human primates. Additionally, we performed circuit simulations of
+    an IR-based 1000-mote system to calculate communication accuracy and total power consumption. We
+    found that PIM at 1 kb/s per channel maintained strong correlations with true firing rate and
+    matched online BMI performance of a traditional wired system. Closed-loop BMI tests suggest that
+    lags as small as 30 ms can have significant performance effects. Finally, unlike other IR
+    communication schemes, PIM is feasible in terms of power, and neural data can accurately be
+    recovered on a receiver using 3 mW for 1000 channels. These results suggest that PIM-based
+    communication could significantly reduce power usage of wireless motes to enable higher channel-
+    counts for high-performance BMIs.
 - id: willsey2022real
   title: Real-time brain-machine interface in non-human primates achieves high-velocity prosthetic finger movements using a shallow feedforward neural network decoder
   authors:

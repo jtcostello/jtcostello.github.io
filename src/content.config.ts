@@ -36,6 +36,7 @@ const publications = defineCollection({
       .default({}),
     preview: z.string().optional(), // file in src/assets/img/publication_preview/
     highlight: z.string().optional(),
+    brief: z.string().optional(),
   }),
 });
 

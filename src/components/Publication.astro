@@ -42,6 +42,12 @@ const preview = d.preview ? await loadImage('publication_preview/' + d.preview) 
       <em>{d.venue}</em>, {d.year}
       {d.highlight && <span class="badge">{d.highlight}</span>}
     </div>
-    {links.length > 0 && <div class="links">{links.map(([label, url]) => <a class="pill" href={url}>{label}</a>)}</div>}
+    {(links.length > 0 || d.brief) && (
+      <div class="links">
+        {links.map(([label, url]) => <a class="pill" href={url}>{label}</a>)}
+        {d.brief && <button class="pill brief-toggle" type="button" aria-expanded="false">In brief</button>}
+      </div>
+    )}
+    {d.brief && <p class="brief" hidden>{d.brief}</p>}
   </div>
 </article>

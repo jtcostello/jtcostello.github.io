@@ -317,3 +317,9 @@ a.title:hover { color: var(--accent); text-decoration: none; }
 .photo:hover .ig-link, .ig-link:focus-visible { opacity: 1; }
 .ig-link:hover { transform: scale(1.08); text-decoration: none; }
 @media (hover: none) { .ig-link { opacity: 0.85; } }
+
+.pub .brief-toggle { cursor: pointer; font-family: inherit; background: none; line-height: inherit; }
+.pub .brief-toggle::after { content: ' +'; }
+.pub .brief-toggle[aria-expanded='true']::after { content: ' \2212'; }
+.pub .brief { margin: 10px 0 0; font-size: 0.9rem; line-height: 1.6; color: var(--muted); max-width: 68ch; animation: brief-in 0.3s var(--ease); }
+@keyframes brief-in { from { opacity: 0; transform: translateY(-4px); } }
