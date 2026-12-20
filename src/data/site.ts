@@ -21,7 +21,7 @@ export const nav = [
 export const socials = [
   { icon: 'scholar', label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=BwHH0TYAAAAJ' },
   { icon: 'github', label: 'GitHub', href: 'https://github.com/jtcostello' },
-  { icon: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/joseph-costello-840984167' },
+  { icon: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/joey-costello-840984167/' },
   { icon: 'x', label: 'X (Twitter)', href: 'https://x.com/cosjoey' },
   { icon: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/joeycoutside/' },
   { icon: 'strava', label: 'Strava', href: 'https://www.strava.com/athletes/18147987' },
