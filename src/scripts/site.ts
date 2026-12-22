@@ -72,3 +72,12 @@ document.querySelectorAll<HTMLButtonElement>('.brief-toggle').forEach((btn) => {
     btn.setAttribute('aria-expanded', String(open));
   });
 });
+
+// External links open in a new tab; links within the site stay in the same tab.
+document.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((a) => {
+  const url = new URL(a.href, location.href);
+  if ((url.protocol === 'http:' || url.protocol === 'https:') && url.host !== location.host) {
+    a.target = '_blank';
+    a.rel = 'noopener';
+  }
+});
