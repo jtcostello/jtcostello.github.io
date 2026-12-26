@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MHEAL Clear Lung Project · Joey Costello</title><meta name="description" content="a low-cost vest to diagnose pneumonia in children"><link rel="canonical" href="https://jtcostello.github.io/projects/project_mheal/"><link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%22.9em%22 font-size=%2290%22&gt;🧠&lt;/text&gt;&lt;/svg&gt;"><meta property="og:type" content="website"><meta property="og:title" content="MHEAL Clear Lung Project · Joey Costello"><meta property="og:description" content="a low-cost vest to diagnose pneumonia in children"><meta property="og:url" content="https://jtcostello.github.io/projects/project_mheal/"><meta property="og:image" content="https://jtcostello.github.io/_astro/prof_pic.DnJSkzIq_ZGzSfl.jpg"><meta name="twitter:card" content="summary"><meta name="theme-color" content="#ffffff"><script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var t = localStorage.getItem('theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        d.dataset.theme = t;
+      })();
+    </script><link rel="stylesheet" href="/_astro/Base.Cc_ZZLyy.css"><link rel="stylesheet" href="/_astro/Base.DNjT38xN.css"></head><body><header class="site-header"><div class="container bar"><a class="brand" href="/"><b>Joey</b> Costello</a><nav class="nav" aria-label="Main"><a href="/projects/" aria-current="page">Projects</a><a href="/research/">Research</a><a href="/photography/">Photos</a><a href="/cv/">CV</a><button class="theme-toggle" type="button" aria-label="Toggle dark mode"><span class="sun"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span><span class="moon"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></span></button></nav></div></header><main><div class="container"><a class="back" href="/projects/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg> Projects</a><header class="project-head reveal"><h1>MHEAL Clear Lung Project</h1><p class="lede">a low-cost vest to diagnose pneumonia in children</p><div class="meta"><span>December 2019</span></div></header><article class="prose"><h3 id="a-new-diagnostic-tool-for-childhood-pneumonia">A New Diagnostic Tool for Childhood Pneumonia</h3>
+<p>Joey Costello and John Obeid</p>
+<div class="row"><div class="col-5 col-sm-3 mt-3 mt-md-0  mx-auto d-block"><figure class="figure"><a class="zoomable" href="/_astro/clearlunglogo.6uOIp2GA_28gafd.webp" data-pswp-width="783" data-pswp-height="783" aria-label="logo"><img src="/_astro/clearlunglogo.6uOIp2GA_Z1t9cBt.webp" srcset="/_astro/clearlunglogo.6uOIp2GA_Z1uzHLd.webp 400w" alt="logo" sizes="(max-width: 820px) 100vw, 760px" loading="lazy" decoding="async" width="783" height="783"></a></figure></div></div>
+<h4 id="diagnosing-pneumonia-in-children">Diagnosing Pneumonia in Children</h4>
+<p>Pneumonia is the largest source of mortality in children in developing countries, accounting for nearly two million
+deaths each year. Since pneumonia is treatable, the problem lies in diagnosis; unrefined diagnostic techniques result
+in the infection going undiagnosed or frequently misdiagnosed as malaria. Our group, the Clear Lung Project, has been
+developing a low-cost, intelligent diagnostic tool to help solve the challenges of diagnosing pneumonia in
+resource-limited areas.</p>
+<p>When fully completed, our diagnostic tool will incorporate a wearable vest to record lung sounds from the patient
+and a viewing screen where the physician can see the result. Upon seeing a patient with a breathing problem, a
+physician or health professional would have the patient wear the system, which would record lung sounds as they
+breathe. After analyzing the recorded sounds, the system would predict if pneumonia is a likely diagnosis and
+suggest seeking more advanced medical expertise for treatment or further diagnostic scans.</p>
+<p>When listening to the lungs with a stethoscope, trained physicians typically listen to several locations on the
+patient’s back. Similarly, our system uses multiple microphones positioned across the back to detect localized lung
+sounds including coughs, wheezing, and crackles. This year we completed a prototype recording system and are in the
+process of developing machine learning algorithms to analyze the audio recordings and make a diagnostic prediction.</p>
+<h4 id="based-on-a-raspberry-pi-computer">Based on a Raspberry Pi Computer</h4>
+<p>The full system has two main parts: a vest worn by the patient that records lung sounds, and a main control unit that
+controls recording and displays results. At the core of the system we used a Raspberry Pi computer, which is small,
+inexpensive ($35), and capable of performing all the required processing. After the user starts the system, the Pi
+records audio from four piezo contact microphones, analyzes the audio through a machine-learning algorithm, and
+outputs its diagnosis to the display.</p>
+<p>One issue with the Pi is its lack of analog inputs and real-time computing ability; this means an external board is needed
+for recording audio. We first tried using the Arduino-based Teensy board which is inexpensive and can record four
+channels at 48 KHz. However, we ran into consistency issues streaming the data through the I2S interface back to the
+Pi for processing. Luckily, we found a
+<a href="http://www.audioinjector.net/rpi-octo-hat">multi-channel audio board built for the Pi</a>, which can record up to
+six channels. The Pi sees the board as a standard audio interface so any recording software can be used.</p>
+<div class="row align-items-center"><div class="col-7 mt-3 mt-md-0"><figure class="figure"><a class="zoomable" href="/_astro/system%20internals.CbS5xWsI_btx1G.webp" data-pswp-width="416" data-pswp-height="381" aria-label="system internals"><img src="/_astro/system%20internals.CbS5xWsI_ZqdRdW.webp" srcset="/_astro/system%20internals.CbS5xWsI_9Dt6W.webp 400w" alt="system internals" sizes="(max-width: 820px) 100vw, 760px" loading="lazy" decoding="async" width="416" height="381"></a></figure></div><div class="col-3 mt-3 mt-md-0"><figure class="figure"><a class="zoomable" href="/_astro/piezo.BfK4CzeL_1ILYUB.webp" data-pswp-width="179" data-pswp-height="201" aria-label="piezo"><img src="/_astro/piezo.BfK4CzeL_ZP6Nnp.webp" alt="piezo" sizes="(max-width: 820px) 100vw, 760px" loading="lazy" decoding="async" width="179" height="201"></a></figure></div></div>
+<h4 id="improving-recording-quality">Improving Recording Quality</h4>
+<p>Initially, we connected the piezo microphones directly to the audio board but the recordings were very high-pitched,
+“tinny” sounding. After some research we discovered the problem was an impedance mismatch between the piezo and the
+audio line-in input. As shown in the plot below
+(from <a href="http://www.richardmudhar.com/using-piezo-contact-mics-right/">this useful blog post</a>), the mismatch
+creates a high-pass filter that attenuates low frequencies. Lung sounds like crackles and wheezes have frequencies of
+100-200 Hz making it critical to accurately capture these lower frequencies.</p>
+<div class="row"><div class="col-5 mt-3 mt-md-0 mx-auto"><figure class="figure"><a class="zoomable" href="/_astro/impedance.Cj7tceOu_ZUmQ5C.webp" data-pswp-width="640" data-pswp-height="478" aria-label="impedance"><img src="/_astro/impedance.Cj7tceOu_22VnCO.webp" srcset="/_astro/impedance.Cj7tceOu_1O48Km.webp 400w" alt="impedance" sizes="(max-width: 820px) 100vw, 760px" loading="lazy" decoding="async" width="640" height="478"></a></figure></div></div>
+<p>To solve the problem, we designed an amplifier circuit to act as a higher load impedance and reduce the filtering effect
+(and amplify the signal slightly). The circuit (below) is based on
+<a href="http://www.richardmudhar.com/piezo-contact-microphone-hi-z-amplifier-low-noise-version/">Richard Mudhar’s piezo amplifier</a>.</p>
+<div class="row"><div class="col-7 mt-3 mt-md-0 mx-auto"><figure class="figure"><a class="zoomable" href="/_astro/schematic.DCnhFHsT_Z1xuQcA.webp" data-pswp-width="1652" data-pswp-height="970" aria-label="schematic"><img src="/_astro/schematic.DCnhFHsT_Z2qrrNq.webp" srcset="/_astro/schematic.DCnhFHsT_ZopomK.webp 400w, /_astro/schematic.DCnhFHsT_Z139SrI.webp 800w, /_astro/schematic.DCnhFHsT_Z23CqgD.webp 1200w, /_astro/schematic.DCnhFHsT_1040MG.webp 1600w" alt="schematic" sizes="(max-width: 820px) 100vw, 760px" loading="lazy" decoding="async" width="1652" height="970"></a></figure></div></div>
+<p>We designed a custom PCB with four of these circuits to take in four microphone inputs, and output to the Pi through two
+ethernet cables. The board has two additional pins for eventually adding other sensors
+(like breathing rate and pulse-oximetry). Everything was laid out in Eagle and we had the boards printed through
+OSHPark for a few dollars. We then 3D printed a simple case with snap-on lid to protect the board, and the case mounts
+on the back of the patient’s vest.</p>
+<p>PCB Front, PCB Back, and assembled PCB with case:</p>
+<div class="row d-flex align-items-center"><div class="col-4 mt-3 mt-md-0"><figure class="figure"><a class="zoomable" href="/_astro/pcb%201.fWe9DKE1_cX1n4.webp" data-pswp-width="960" data-pswp-height="1288" aria-label="pcb"><img src="/_astro/pcb%201.fWe9DKE1_dcnVJ.webp" srcset="/_astro/pcb%201.fWe9DKE1_21UzXm.webp 400w, /_astro/pcb%201.fWe9DKE1_Zivkmc.webp 800w" alt="pcb" sizes="(max-width: 820px) 100vw, 760px" loading="lazy" decoding="async" width="960" height="1288"></a></figure></div><div class="col-4 mt-3 mt-md-0"><figure class="figure"><a class="zoomable" href="/_astro/pcb%202.Ds7h2g5L_1dbNvt.webp" data-pswp-width="958" data-pswp-height="1282" aria-label="pcb"><img src="/_astro/pcb%202.Ds7h2g5L_ZKQYXK.webp" srcset="/_astro/pcb%202.Ds7h2g5L_ZYNm08.webp 400w, /_astro/pcb%202.Ds7h2g5L_1JVQtf.webp 800w" alt="pcb" sizes="(max-width: 820px) 100vw, 760px" loading="lazy" decoding="async" width="958" height="1282"></a></figure></div><div class="col-4 mt-3 mt-md-0"><figure class="figure"><a class="zoomable" href="/_astro/open%20unit.LkZodBCF_eIxYu.webp" data-pswp-width="647" data-pswp-height="667" aria-label="schematic"><img src="/_astro/open%20unit.LkZodBCF_Z1PskAs.webp" srcset="/_astro/open%20unit.LkZodBCF_229F6l.webp 400w" alt="schematic" sizes="(max-width: 820px) 100vw, 760px" loading="lazy" decoding="async" width="647" height="667"></a></figure></div></div>
+<h4 id="vest-based-recording-system">Vest-Based Recording System</h4>
+<p>The full system consists of the wearable-vest and control unit. We modified a weight-lifting vest since it already had
+numerous straps and attachment points to hold the microphones and the pre-amplifier board. We designed 3D printed mounts
+to hold the microphones and connect to the vest through velcro for adjustability. Two ethernet cables carry the
+analog microphone signals to the main control unit for analysis.</p>
+<p>Wearable-vest and control unit:</p>
+<div class="row"><div class="col-6 mt-3 mt-md-0"><figure class="figure"><a class="zoomable" href="/_astro/vestworn.BY2s2WSn_2j5MB1.webp" data-pswp-width="1000" data-pswp-height="1332" aria-label="vest on person"><img src="/_astro/vestworn.BY2s2WSn_Z20MQUz.webp" srcset="/_astro/vestworn.BY2s2WSn_Z22kObN.webp 400w, /_astro/vestworn.BY2s2WSn_ZKunjW.webp 800w" alt="vest on person" sizes="(max-width: 820px) 100vw, 760px" loading="lazy" decoding="async" width="1000" height="1332"></a></figure></div><div class="col-6 mt-3 mt-md-0"><figure class="figure"><a class="zoomable" href="/_astro/vest%20and%20unit.01F6pyIB_24iAAm.webp" data-pswp-width="1000" data-pswp-height="1332" aria-label="vest microphones"><img src="/_astro/vest%20and%20unit.01F6pyIB_Z1lnvfq.webp" srcset="/_astro/vest%20and%20unit.01F6pyIB_Z13Hcit.webp 400w, /_astro/vest%20and%20unit.01F6pyIB_1XXJbd.webp 800w" alt="vest microphones" sizes="(max-width: 820px) 100vw, 760px" loading="lazy" decoding="async" width="1000" height="1332"></a></figure></div></div>
+<h4 id="future-work">Future Work</h4>
+<p>This year we completed a working prototype with adjustability to allow for testing different microphone positions and
+user sizes. Next, we plan on adding buttons for a user interface as well as other sensors to aid in diagnosis
+(heart rate, breathing rate, pulse oximetry). Our largest challenge going forward will be recording enough example
+lung sounds from patients with and without pneumonia to then train accurate machine-learning algorithms. We hope to
+soon take our system abroad to get doctor and patient feedback to guide further developments.</p></article><nav class="pager" aria-label="More projects"><a class="prev" href="/projects/project_myoarm/"><span class="eyebrow">Previous</span>Myo Arm</a><a class="next" href="/projects/project_ledtable/"><span class="eyebrow">Next</span>Resin+LED Bedside Table</a></nav></div></main><footer class="site-footer"><div class="container"><span>© 2026 Joey Costello</span><span><a href="https://github.com/jtcostello/jtcostello.github.io">Source</a></span></div></footer><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.Bzfmrabo.js"></script></body></html>
